@@ -56,7 +56,7 @@ All are `GET` and return JSON.
 | `/api/filter-data?domain=&location=&min_salary=` | listings matching the filters (`All` or omitted = no filter) |
 | `/api/compare-domains?domain1=&domain2=` | count, stipends, top 5 companies and locations for two roles side by side |
 
-Errors return `{"error": "..."}` with status 500, or 400 when `compare-domains` is missing a role.
+Errors return `{"error": "..."}` with status 500, 400 when `compare-domains` is missing a role, or 404 when a role is not in the dataset.
 
 ## CORS
 

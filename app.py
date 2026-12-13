@@ -167,6 +167,11 @@ def compare_domains():
         domain1_data = df[df['Job Title'] == domain1]
         domain2_data = df[df['Job Title'] == domain2]
 
+        # An unknown domain has no rows, and its means would be NaN (invalid JSON)
+        missing = [d for d, data in ((domain1, domain1_data), (domain2, domain2_data)) if data.empty]
+        if missing:
+            return jsonify({"error": f"Unknown domain: {', '.join(missing)}"}), 404
+
         # Calculate aggregate statistics for each domain
         comparison = {
             'domain1': {
